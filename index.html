@@ -504,7 +504,7 @@ function go(sel,first,page,pop){
  for(const [id,p] of pos){if(id===sel.id)continue;const mx=(c.x+p.x)/2,my=(c.y+p.y)/2+(p.r==='par'?0:12);const L=Math.hypot(p.x-c.x,p.y-c.y)+20;
   h+=`<path d="M${c.x} ${c.y} Q ${mx} ${my} ${p.x} ${p.y}" stroke="${all[id].k}" style="--l:${L.toFixed(0)}"/>`}
  svg.innerHTML=h;
- crumbs(sel);info(sel);pager(sel);if(!pop)route(sel,first);document.getElementById('hint').hidden=sel!==root;
+ crumbs(sel);info(sel);pager(sel);if(!pop){route(sel,first);if(!first)gcHit(sel)}document.getElementById('hint').hidden=sel!==root;
  const lead=document.getElementById('lead');lead.textContent='ذرية الجد محمد فضة';
 }
 function pager(sel){const N=sel.c.length,PER=sel===root?N:8,P=Math.ceil(N/PER),el=document.getElementById('pager'),bk=document.getElementById('bk');el.hidden=P<2&&!sel.p;bk.hidden=!sel.p;bk.onclick=()=>{if(sel.p)go(sel.p,false,Math.floor(sel.p.c.indexOf(sel)/(sel.p===root?1e9:8)))};for(const x of ['pv','nx','pgi'])document.getElementById(x).hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${pg*PER+1}–${Math.min(N,pg*PER+PER)} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
@@ -532,6 +532,9 @@ q.addEventListener('input',()=>{const t=norm(q.value.trim());if(!t){sug.innerHTM
 document.addEventListener('click',e=>{if(!e.target.closest('.tools'))sug.innerHTML=''});
 document.getElementById('home').onclick=()=>go(root);
 let rw=stage.clientWidth,rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(stage.clientWidth-rw)>4){rw=stage.clientWidth;stage.classList.add('still');const s=cur,k=pg;cur=null;go(s,false,k);requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('still')))}},180)});ro.observe(stage);
+// visit counter (GoatCounter, no cookies) — only on the GitHub site
+if(location.hostname==='hassam707.github.io'){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://fadda.goatcounter.com/count';document.head.appendChild(g)}
+const gcHit=o=>{try{if(o!==root&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'/Foddah-Tree/#'+pathOf(o),title:'ذرية '+short(o.n),event:false})}catch(e){}};
 go(fromHash()||root,true);
 addEventListener('popstate',e=>{go(fromHash()||root,false,(e.state&&e.state.pg)||0,true)});
 const repaint=()=>{paint();for(const[id,e]of els)e.style.setProperty('--k',all[id].k);if(cur){document.body.style.setProperty('--c',cur.k);info(cur);svg.querySelectorAll('path').forEach(()=>{});const c=cur;cur=null;go(c,false,pg)}};
