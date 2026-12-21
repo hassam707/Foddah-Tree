@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شجرة عائلة فضة</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="شجرة تفاعلية لذرية الجد محمد فضة، من الأكبر للأصغر">
+<meta property="og:type" content="website">
+<meta property="og:title" content="شجرة عائلة فضة">
+<meta property="og:description" content="ذرية الجد محمد فضة: اضغط على أي اسم لترى ذريته">
+<meta property="og:image" content="https://hassam707.github.io/Foddah-Tree/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#f1e6d8">
+<meta name="apple-mobile-web-app-title" content="شجرة فضة">
 <meta name="claude:search" content="شجرة عائلة عربية تفاعلية بألوان ناعمة. يضغط الزائر على أي اسم فينتقل إلى المنتصف بحركة سلسة وتظهر ذريته حوله كفقاعات، مع مسار النسب والإخوة والبحث عن أي اسم. تشبه مستكشف شجرة النسب أو خريطة فقاعات قابلة للتكبير.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -426,6 +439,11 @@ const people=all.filter(o=>o.g>0);
 const short=n=>n.replace(/\s*«.*»/,'');
 const nick=n=>(n.match(/«(.*)»/)||[])[1]||'';
 const lineage=o=>{const a=[];let p=o;while(p){a.unshift(p);p=p.p}return a};
+// direct links + phone back button: #إبراهيم/هاشم
+const pathOf=o=>lineage(o).slice(1).map(x=>short(x.n)).join('/');
+function fromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h)return null;let o=root;for(const seg of h.split('/')){const c=o.c.find(x=>short(x.n)===seg);if(!c)break;o=c}return o===root?null:o}
+function route(sel,first){const p=pathOf(sel),url=p?'#'+encodeURI(p):location.pathname+location.search,st={pg};
+ try{if(first)history.replaceState(st,'',url);else{const same=(fromHash()||root)===sel&&history.state&&history.state.pg===pg;if(!same)history.pushState(st,'',url)}}catch(e){}}
 const stage=document.getElementById('stage'),svg=document.getElementById('lines');
 const els=new Map();let cur=null,pg=0;const PER=8,HIDE=true;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -464,7 +482,7 @@ function fill(e,o,p){e.className='b '+p.r+(o.d?' dead':'')+(o.b?' new':'');
  e.setAttribute('aria-label',o.n+(o.d?' '+rip(o):''));
  if(p.r==='par'){e.innerHTML='<div><span style="font-size:24px">→</span><em style="font-size:13px;font-weight:600;opacity:.85">رجوع</em></div>';e.setAttribute('aria-label','رجوع إلى '+o.n)}}
 const T=(p)=>`translate(${(p.x-p.s/2).toFixed(1)}px,${(p.y-p.s/2).toFixed(1)}px)`;
-function go(sel,first,page){
+function go(sel,first,page,pop){
  if(sel!==cur)pg=0;if(page!=null)pg=page;
  const prev=cur;cur=sel;const pos=layout(sel);
  document.body.style.setProperty('--c',sel.k);
@@ -486,7 +504,7 @@ function go(sel,first,page){
  for(const [id,p] of pos){if(id===sel.id)continue;const mx=(c.x+p.x)/2,my=(c.y+p.y)/2+(p.r==='par'?0:12);const L=Math.hypot(p.x-c.x,p.y-c.y)+20;
   h+=`<path d="M${c.x} ${c.y} Q ${mx} ${my} ${p.x} ${p.y}" stroke="${all[id].k}" style="--l:${L.toFixed(0)}"/>`}
  svg.innerHTML=h;
- crumbs(sel);info(sel);pager(sel);document.getElementById('hint').hidden=sel!==root;
+ crumbs(sel);info(sel);pager(sel);if(!pop)route(sel,first);document.getElementById('hint').hidden=sel!==root;
  const lead=document.getElementById('lead');lead.textContent='ذرية الجد محمد فضة';
 }
 function pager(sel){const N=sel.c.length,PER=sel===root?N:8,P=Math.ceil(N/PER),el=document.getElementById('pager'),bk=document.getElementById('bk');el.hidden=P<2&&!sel.p;bk.hidden=!sel.p;bk.onclick=()=>{if(sel.p)go(sel.p,false,Math.floor(sel.p.c.indexOf(sel)/(sel.p===root?1e9:8)))};for(const x of ['pv','nx','pgi'])document.getElementById(x).hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${pg*PER+1}–${Math.min(N,pg*PER+PER)} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
@@ -514,7 +532,8 @@ q.addEventListener('input',()=>{const t=norm(q.value.trim());if(!t){sug.innerHTM
 document.addEventListener('click',e=>{if(!e.target.closest('.tools'))sug.innerHTML=''});
 document.getElementById('home').onclick=()=>go(root);
 let rw=stage.clientWidth,rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(stage.clientWidth-rw)>4){rw=stage.clientWidth;stage.classList.add('still');const s=cur,k=pg;cur=null;go(s,false,k);requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('still')))}},180)});ro.observe(stage);
-go(root,true);
+go(fromHash()||root,true);
+addEventListener('popstate',e=>{go(fromHash()||root,false,(e.state&&e.state.pg)||0,true)});
 const repaint=()=>{paint();for(const[id,e]of els)e.style.setProperty('--k',all[id].k);if(cur){document.body.style.setProperty('--c',cur.k);info(cur);svg.querySelectorAll('path').forEach(()=>{});const c=cur;cur=null;go(c,false,pg)}};
 mq.addEventListener('change',()=>{setMode();repaint()});document.getElementById('mode').onclick=()=>{MODE=isDark()?'light':'dark';try{localStorage.setItem('fz-mode',MODE)}catch(e){}setMode();repaint()};new MutationObserver(()=>{setMode();repaint()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 addEventListener('claude:export',e=>e.detail.setRows('#info',people.map(o=>({'الاسم':o.n,'النسب':lineage(o).reverse().map(x=>x.n).join(' ← '),'ملاحظة':(o.d?rip(o):'')+(o.b?'مولود جديد':'')}))));
