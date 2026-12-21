@@ -36,7 +36,7 @@ header{position:relative}
 #crumbs button{font:inherit;border:0;background:none;color:var(--mute);cursor:pointer;padding:4px 6px;border-radius:8px;min-height:32px}
 #crumbs button:last-child{color:var(--ink);font-weight:600}
 #crumbs span{color:var(--mute);align-self:center}
-#stage{position:relative;width:min(100% - 8px,680px);aspect-ratio:1;margin:0 auto;touch-action:manipulation}
+#stage{position:relative;width:min(100% - 8px,680px);min-height:200px;transition:height .5s ease;margin:0 auto;touch-action:manipulation}
 #stage.still .b{transition:none!important}#stage.still #lines path{animation:none;stroke-dashoffset:0}
 #lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #lines path{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dr .7s .25s ease forwards;opacity:.55}
@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
 <nav id="crumbs" aria-label="النسب"></nav>
 <div id="stage" aria-live="polite"><svg id="lines"></svg></div>
 <div id="pager" hidden><button id="bk">→ رجوع</button><button id="pv">السابق</button><span id="pgi"></span><button id="nx">التالي ←</button></div>
-<p class="hint">الرقم في الزاوية هو الترتيب من الأكبر للأصغر، ويبدأ من الأعلى مع عقارب الساعة · المس أي مساحة فارغة للتسبيح</p>
+<p class="hint">الرقم في الزاوية هو الترتيب من الأكبر للأصغر، ويبدأ من اليمين · المس أي مساحة فارغة للتسبيح</p>
 <section id="info"></section>
 <footer>جمع وإعداد: حسن أبو مراد، شعيب يوسف، يونس الإبراهيم · الأسماء من الأكبر للأصغر · المتوفون ذُكروا للترحم عليهم · الدائرة المنقّطة لمولود جديد، بارك الله فيهم · تحديث الأصل 2025</footer>
 <script type="text/plain" id="data">
@@ -432,24 +432,18 @@ for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';con
 function layout(sel){
  const W=stage.clientWidth,C=W/2,pos=new Map();
  const per=sel===root?sel.c.length:PER;const kids=sel.c.slice(pg*per,pg*per+per),n=kids.length;
- const cs=Math.min(W*0.3,170);pos.set(sel.id,{x:C,y:C,s:cs,r:'ctr'});
- const cy=pos.get(sel.id).y;
-  if(n){
-  const gap=0;
-  const two=false;const m1=two?Math.ceil(n/2):n,m2=n-m1;
-  const span=Math.PI*2-gap*2;
-  const slot=(R,m)=>(gap?span:Math.PI*2)*R/Math.max(m,1);
-  const maxS=two?W*0.15:Math.min(W*0.22,Math.max(46,slot(W*0.33,n)*0.8));
-  const outerR=C-maxS/2-4,innerR=outerR-maxS*0.95;
-  kids.forEach((k,i)=>{
-   const ring=two&&i>=m1?1:0,idx=ring?i-m1:i,m=two?(ring?m2:m1):n;
-   const R=two?(ring?outerR:innerR):(n<=3?W*0.3:outerR);
-   const t=gap?(m===1?0.5:idx/(m-1)):(idx/m);
-   const a=-Math.PI/2+(gap?gap+span*t:Math.PI*2*t)+(two&&ring&&!gap?Math.PI/m:0);
-   const cap=Math.min(maxS,slot(R,m)*0.86);
-   const big=two?Math.min(maxS*1.05,slot(innerR,m1)*0.95):Math.min(maxS*1.1,cap*1.12);const s=Math.max(44,two?Math.min(maxS,slot(innerR,m1)*0.86):cap);
-   pos.set(k.id,{x:C+Math.cos(a)*R,y:cy+Math.sin(a)*R,s,r:'kid'})});
- }
+ const cs=Math.min(W*0.3,170);const pts=[];
+ // children hang below the name; the more there are, the more the arc closes into a circle
+ let R=Math.min(W*0.36,240);let ks=Math.min(W*0.2,100);
+ let step=n>1?2*Math.asin(Math.min(1,ks*1.3/(2*R))):0,S=step*(n-1);
+ const full=Math.PI*2*(n-1)/Math.max(n,1);
+ if(S>full){S=full;step=n>1?S/(n-1):0;ks=Math.min(W*0.18,96);R=W/2-ks/2-6;ks=Math.max(44,Math.min(ks,2*R*Math.sin(step/2)*0.88))}
+ kids.forEach((k,i)=>{const t=S/2-step*i;pts.push([k,R*Math.sin(t),R*Math.cos(t)])});
+ let top=-cs/2,bot=cs/2;for(const q of pts){top=Math.min(top,q[2]-ks/2-10);bot=Math.max(bot,q[2]+ks/2)}
+ const cy=-top+10;
+ pos.set(sel.id,{x:C,y:cy,s:cs,r:'ctr'});
+ for(const [k,dx,dy] of pts)pos.set(k.id,{x:C+dx,y:cy+dy,s:ks,r:'kid'});
+ stage.style.height=Math.ceil(bot-top+24)+'px';
  return pos}
 function mk(o){const e=document.createElement('div');e.className='b';e.tabIndex=0;e.setAttribute('role','button');e.style.setProperty('--k',o.k);
  e.style.setProperty('--dl',(-Math.random()*4.5).toFixed(2)+'s');e.onclick=ev=>{ripple(ev,e);sparks(e);if(o!==cur)go(o)};e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(o!==cur)go(o)}};stage.appendChild(e);return e}
@@ -474,7 +468,7 @@ function go(sel,first,page){
  document.body.style.setProperty('--c',sel.k);
  // remove
  for(const [id,e] of els){if(!pos.has(id)){els.delete(id);const from=pos.get(sel.id);e.style.opacity=0;e.style.pointerEvents='none';
-   const tgt=prev&&sel.p&&id===prev.id?pos.get(sel.id):(prev&&id!==prev.id&&!pos.has(id)?{x:parseFloat(e.dataset.x),y:parseFloat(e.dataset.y),s:8}:{x:stage.clientWidth/2,y:stage.clientWidth/2,s:8});
+   const tgt=prev&&sel.p&&id===prev.id?pos.get(sel.id):(prev&&id!==prev.id&&!pos.has(id)?{x:parseFloat(e.dataset.x),y:parseFloat(e.dataset.y),s:8}:{x:stage.clientWidth/2,y:(pos.get(sel.id)||{y:stage.clientWidth/2}).y,s:8});
    e.style.transform=T({...tgt,s:tgt.s});e.style.width=e.style.height='8px';setTimeout(()=>e.remove(),700)}}
  let i=0;
  for(const [id,p] of pos){const o=all[id];let e=els.get(id);
