@@ -77,7 +77,7 @@ header{position:relative}
 .chips button:hover{transform:translateY(-2px)}
 .chips button.me{outline:2px solid color-mix(in srgb,var(--k) 90%,#000 15%)}
 .tag{font-size:13px;color:#5d5468}
-footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;max-width:720px;margin:0 auto;line-height:1.8}
+.upd{text-align:center;color:var(--mute);font-size:12.5px;margin:2px 0 0}footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;max-width:720px;margin:0 auto;line-height:1.8}
 .hint{text-align:center;color:var(--ink);opacity:.8;font-size:14.5px;margin:0 0 6px}
 .b>div{animation:bob 4.5s ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes bob{50%{transform:translateY(-3px)}}
@@ -96,6 +96,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
 <button id="mode" aria-label="تبديل الألوان">ليلي</button>
 <h1>شجرة عائلة فضة</h1>
 <p class="lead" id="lead">ذرية الجد محمد فضة</p>
+<p class="upd">آخر تحديث: <span id="upd">21 ديسمبر 2026</span></p>
 </header>
 <div class="tools">
 <input id="q" type="search" placeholder="ابحث عن اسم…" autocomplete="off" aria-label="بحث عن اسم">
@@ -107,7 +108,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
 <div id="pager" hidden><button id="bk">→ رجوع</button><button id="pv">السابق</button><span id="pgi"></span><button id="nx">التالي ←</button></div>
 <p class="hint">الرقم في الزاوية هو الترتيب من الأكبر للأصغر، ويبدأ من اليمين · المس أي مساحة فارغة للتسبيح</p>
 <section id="info"></section>
-<footer>جمع وإعداد: حسن أبو مراد، شعيب يوسف، يونس الإبراهيم · الأسماء من الأكبر للأصغر · المتوفون ذُكروا للترحم عليهم · الدائرة المنقّطة لمولود جديد، بارك الله فيهم · تحديث الأصل 2025</footer>
+<footer>جمع وإعداد: حسن أبو مراد، شعيب يوسف، يونس الإبراهيم · الأسماء من الأكبر للأصغر · المتوفون ذُكروا للترحم عليهم · الدائرة المنقّطة لمولود جديد، بارك الله فيهم · الأصل محدَّث 2025</footer>
 <script type="text/plain" id="data">
 
 محمد فضة
@@ -432,12 +433,12 @@ for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';con
 function layout(sel){
  const W=stage.clientWidth,C=W/2,pos=new Map();
  const per=sel===root?sel.c.length:PER;const kids=sel.c.slice(pg*per,pg*per+per),n=kids.length;
- const cs=Math.min(W*0.3,170);const pts=[];
+ let cs=Math.min(W*0.3,170);const pts=[];
  // children hang below the name; the more there are, the more the arc closes into a circle
  let R=Math.min(W*0.36,240);let ks=Math.min(W*0.2,100);
  let step=n>1?2*Math.asin(Math.min(1,ks*1.3/(2*R))):0,S=step*(n-1);
  const full=Math.PI*2*(n-1)/Math.max(n,1);
- if(S>full){S=full;step=n>1?S/(n-1):0;ks=Math.min(W*0.18,96);R=W/2-ks/2-6;ks=Math.max(44,Math.min(ks,2*R*Math.sin(step/2)*0.88))}
+ if(S>full){S=full;cs=Math.min(W*0.25,150);step=n>1?S/(n-1):0;ks=Math.min(W*0.18,96);R=W/2-ks/2-6;ks=Math.max(44,Math.min(ks,2*R*Math.sin(step/2)*0.8))}
  kids.forEach((k,i)=>{const t=S/2-step*i;pts.push([k,R*Math.sin(t),R*Math.cos(t)])});
  let top=-cs/2,bot=cs/2;for(const q of pts){top=Math.min(top,q[2]-ks/2-10);bot=Math.max(bot,q[2]+ks/2)}
  const cy=-top+10;
