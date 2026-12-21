@@ -446,12 +446,16 @@ function route(sel,first){const p=pathOf(sel),url=p?'#'+encodeURI(p):location.pa
  try{if(first)history.replaceState(st,'',url);else{const same=(fromHash()||root)===sel&&history.state&&history.state.pg===pg;if(!same)history.pushState(st,'',url)}}catch(e){}}
 const stage=document.getElementById('stage'),svg=document.getElementById('lines');
 const els=new Map();let cur=null,pg=0;const PER=8,HIDE=true;
+// 8 per page; a lone leftover name joins the previous page instead of a page of its own
+const pages=o=>{const N=o.c.length;if(o===root||N<=PER)return 1;return Math.ceil(N/PER)-(N%PER===1?1:0)};
+const span=(o,p)=>{const N=o.c.length;if(o===root)return[0,N];const s=p*PER;return[s,p>=pages(o)-1?N:s+PER]};
+const pageOf=(o,k)=>Math.min(Math.floor(o.c.indexOf(k)/PER),pages(o)-1);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // floating soft dots
 for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';const s=120+Math.random()*220;Object.assign(d.style,{width:s+'px',height:s+'px',left:Math.random()*90+'%',top:Math.random()*90+'%',animationDelay:-Math.random()*18+'s'});document.getElementById('sky').appendChild(d)}
 function layout(sel){
  const W=stage.clientWidth,C=W/2,pos=new Map();
- const per=sel===root?sel.c.length:PER;const kids=sel.c.slice(pg*per,pg*per+per),n=kids.length;
+ const [s0,s1]=span(sel,pg);const kids=sel.c.slice(s0,s1),n=kids.length;
  let cs=Math.min(W*0.3,170);const pts=[];
  // children hang below the name; the more there are, the more the arc closes into a circle
  let R=Math.min(W*0.36,240);let ks=Math.min(W*0.2,100);
@@ -507,7 +511,7 @@ function go(sel,first,page,pop){
  crumbs(sel);info(sel);pager(sel);if(!pop){route(sel,first);if(!first)gcHit(sel)}document.getElementById('hint').hidden=sel!==root;
  const lead=document.getElementById('lead');lead.textContent='ذرية الجد محمد فضة';
 }
-function pager(sel){const N=sel.c.length,PER=sel===root?N:8,P=Math.ceil(N/PER),el=document.getElementById('pager'),bk=document.getElementById('bk');el.hidden=P<2&&!sel.p;bk.hidden=!sel.p;bk.onclick=()=>{if(sel.p)go(sel.p,false,Math.floor(sel.p.c.indexOf(sel)/(sel.p===root?1e9:8)))};for(const x of ['pv','nx','pgi'])document.getElementById(x).hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${pg*PER+1}–${Math.min(N,pg*PER+PER)} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
+function pager(sel){const N=sel.c.length,P=pages(sel),el=document.getElementById('pager'),bk=document.getElementById('bk');el.hidden=P<2&&!sel.p;bk.hidden=!sel.p;bk.onclick=()=>{if(sel.p)go(sel.p,false,pageOf(sel.p,sel))};for(const x of ['pv','nx','pgi'])document.getElementById(x).hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${span(sel,pg)[0]+1}–${span(sel,pg)[1]} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
 function crumbs(sel){const nav=document.getElementById('crumbs');const L=lineage(sel);
  nav.innerHTML=L.map((o,i)=>`<button data-i="${o.id}">${esc(short(o.n))}</button>`).join('<span>‹</span>');
  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(all[+b.dataset.i]))}
