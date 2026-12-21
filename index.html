@@ -106,7 +106,7 @@ header{position:relative}
 <nav id="crumbs" aria-label="النسب"></nav>
 <div id="stage" aria-live="polite"><svg id="lines"></svg></div>
 <div id="pager" hidden><button id="bk">→ رجوع</button><button id="pv">السابق</button><span id="pgi"></span><button id="nx">التالي ←</button></div>
-<p class="hint">الرقم في الزاوية هو الترتيب من الأكبر للأصغر، ويبدأ من اليمين · المس أي مساحة فارغة للتسبيح</p>
+<p class="hint" id="hint">الرقم في الزاوية هو الترتيب من الأكبر للأصغر، ويبدأ من اليمين · المس أي مساحة فارغة للتسبيح</p>
 <section id="info"></section>
 <footer>جمع وإعداد: حسن أبو مراد، شعيب يوسف، يونس الإبراهيم · الأسماء من الأكبر للأصغر · المتوفون ذُكروا للترحم عليهم · الدائرة المنقّطة لمولود جديد، بارك الله فيهم · الأصل محدَّث 2025</footer>
 <script type="text/plain" id="data">
@@ -441,7 +441,7 @@ function layout(sel){
  if(S>full){S=full;cs=Math.min(W*0.25,150);step=n>1?S/(n-1):0;ks=Math.min(W*0.18,96);R=W/2-ks/2-6;ks=Math.max(44,Math.min(ks,2*R*Math.sin(step/2)*0.8))}
  kids.forEach((k,i)=>{const t=S/2-step*i;pts.push([k,R*Math.sin(t),R*Math.cos(t)])});
  let top=-cs/2,bot=cs/2;for(const q of pts){top=Math.min(top,q[2]-ks/2-10);bot=Math.max(bot,q[2]+ks/2)}
- const cy=-top+10;
+ let cy=-top+10;if(!n){const H=Math.max(200,cs+90);cy=H/2;top=-H/2;bot=H/2-24}
  pos.set(sel.id,{x:C,y:cy,s:cs,r:'ctr'});
  for(const [k,dx,dy] of pts)pos.set(k.id,{x:C+dx,y:cy+dy,s:ks,r:'kid'});
  stage.style.height=Math.ceil(bot-top+24)+'px';
@@ -485,7 +485,7 @@ function go(sel,first,page){
  for(const [id,p] of pos){if(id===sel.id)continue;const mx=(c.x+p.x)/2,my=(c.y+p.y)/2+(p.r==='par'?0:12);const L=Math.hypot(p.x-c.x,p.y-c.y)+20;
   h+=`<path d="M${c.x} ${c.y} Q ${mx} ${my} ${p.x} ${p.y}" stroke="${all[id].k}" style="--l:${L.toFixed(0)}"/>`}
  svg.innerHTML=h;
- crumbs(sel);info(sel);pager(sel);
+ crumbs(sel);info(sel);pager(sel);document.getElementById('hint').hidden=sel!==root;
  const lead=document.getElementById('lead');lead.textContent='ذرية الجد محمد فضة';
 }
 function pager(sel){const N=sel.c.length,PER=sel===root?N:8,P=Math.ceil(N/PER),el=document.getElementById('pager'),bk=document.getElementById('bk');el.hidden=P<2&&!sel.p;bk.hidden=!sel.p;bk.onclick=()=>{if(sel.p)go(sel.p,false,Math.floor(sel.p.c.indexOf(sel)/(sel.p===root?1e9:8)))};for(const x of ['pv','nx','pgi'])document.getElementById(x).hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${pg*PER+1}–${Math.min(N,pg*PER+PER)} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
