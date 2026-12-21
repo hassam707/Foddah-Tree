@@ -131,7 +131,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
     عيشة
     زينب
       حامد
-      ابراهيم
+      إبراهيم
       ساهر
       رولا
     حفصة
@@ -155,7 +155,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       محمود
       أريب
       بشرى
-      ابراهيم
+      إبراهيم
       ثويبة
       عائشة †
       عيسى †
@@ -172,7 +172,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       سديم
       محمد
       هديل
-    بكر «سيدي مروان»
+    بكر «مروان»
       عليا
       بهية
     سمية
@@ -215,7 +215,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
     يعقوب †
     بلقيس «ميمي»
     عيسى
-    اسيا
+    آسيا
     عبدالمجيد
     ميمونة «منى»
     منيرة
@@ -245,7 +245,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
     أسماء
     سميرة
   مريم †
-  ابراهيم †
+  إبراهيم †
     فايزة
       أمل
       آمنة
@@ -259,11 +259,11 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       ريلام
       لارا
     حمادة
-      اياد
+      إياد
       مؤيد
       مياد
     ياسين
-      ايلان
+      إيلان
     ماجد
     فوزية
       سيف
@@ -298,7 +298,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       غيداء
       إحسان
       حسن
-    ابراهيم
+    إبراهيم
       عبدالله ★
     رويدا
       ضحى
@@ -330,7 +330,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
     رجاء
       سليمان
       آمنة
-      ابراهيم
+      إبراهيم
     محمد
       عمر
       عزام
@@ -354,7 +354,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       عبدالرحمن
       أرجوان
     نورية
-      اسامة
+      أسامة
       جهاد
       عادل
     مريم
@@ -366,7 +366,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
     يعقوب
       أكرم
       إكرام
-      الياس ★
+      إلياس ★
     بثينة
       فاطمة
       محمد
@@ -378,7 +378,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       رؤيا
       رواء
     بلقيس
-      عُلا
+      علا
     حواء
       عون
       آية ★
@@ -410,7 +410,7 @@ const mq=matchMedia('(prefers-color-scheme: dark)');
 let MODE=null;try{MODE=localStorage.getItem('fz-mode')}catch(e){}
 const isDark=()=>{if(MODE)return MODE==='dark';const t=document.documentElement.dataset.theme;return t?t==='dark':mq.matches};
 const setMode=()=>{document.documentElement.style.colorScheme=MODE||'';document.getElementById('mode').textContent=isDark()?'نهاري':'ليلي'};setMode();
-const fem=new Set(['حواء','ميمونة','عائشة','خديجة','مريم','زهرة','أمينة','نور','فايزة','فوزية','فاطمة','فدوى','فادية','فجر','عيشة','زينب','حفصة','صفية','سماهر','سرور','أسرار','ليان','لمار','راوية','كوثر','رويدا','ناهد','أشواق','أمجاد','حسينة','نسيبة','تسنيم','مريم «أم وائل»','خديجة «أبلة مصرية»','سمية','أسماء','رحمة','محاسن','حسنى','رجاء','رحمة «رحاب»','فتحية','نورية','ريثاء','رخاء','بلقيس «ميمي»','اسيا','ميمونة «منى»','منيرة','خلود','هاجر «غالية»','بثينة','بلقيس','ألطاف','رقية','بدرية','كلثوم','سارة','سلمى','نجاة','سميرة','رانية','رابية','يسرى','بشرى','ثويبة','شذى']);
+const fem=new Set(['حواء','ميمونة','عائشة','خديجة','مريم','زهرة','أمينة','نور','فايزة','فوزية','فاطمة','فدوى','فادية','فجر','عيشة','زينب','حفصة','صفية','سماهر','سرور','أسرار','ليان','لمار','راوية','كوثر','رويدا','ناهد','أشواق','أمجاد','حسينة','نسيبة','تسنيم','مريم «أم وائل»','خديجة «أبلة مصرية»','سمية','أسماء','رحمة','محاسن','حسنى','رجاء','رحمة «رحاب»','فتحية','نورية','ريثاء','رخاء','بلقيس «ميمي»','آسيا','ميمونة «منى»','منيرة','خلود','هاجر «غالية»','بثينة','بلقيس','ألطاف','رقية','بدرية','كلثوم','سارة','سلمى','نجاة','سميرة','رانية','رابية','يسرى','بشرى','ثويبة','شذى']);
 const rip=o=>fem.has(o.n)?'رحمها الله':'رحمه الله';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines=document.getElementById('data').textContent.split('\n').filter(l=>l.trim());
