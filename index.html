@@ -46,7 +46,7 @@ header{position:relative}
  box-shadow:0 8px 24px color-mix(in srgb,var(--k) 45%,transparent),inset 0 -6px 14px color-mix(in srgb,var(--k) 60%,#6a5a80 10%);
  transition:transform .75s cubic-bezier(.2,.9,.25,1.05),width .75s cubic-bezier(.2,.9,.25,1),height .75s cubic-bezier(.2,.9,.25,1),opacity .5s;will-change:transform}
 .b span{padding:0 6px;font-weight:700;line-height:1.2;font-size:var(--fs,15px);display:block;color:#241d2e;font-family:"Cairo",sans-serif}
-.b em{display:block;font-style:normal;font-size:12px;font-weight:600;color:#3d3448;margin-top:1px}
+.b em.nk{font-size:11.5px;font-weight:700;opacity:.8;margin-top:0}.b em{display:block;font-style:normal;font-size:12px;font-weight:600;color:#3d3448;margin-top:1px}
 .b.dead{background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--k) 55%,#d9d4de) 80%)}
 .b.new::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--k) 80%,#000 10%);animation:sp 12s linear infinite}
 @keyframes sp{to{transform:rotate(1turn)}}
@@ -378,12 +378,12 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
       رؤيا
       رواء
     بلقيس
-      علا
+      عُلا
     حواء
       عون
       آية ★
     محمد
-    شعيب
+    شعيب «شيبة الحمد»
     ألطاف
   حواء
     حسن
@@ -455,10 +455,10 @@ document.addEventListener('click',ev=>{if(ev.target.closest('button,input,a,.b,.
  const t=document.createElement('div');t.className='tsb';t.textContent=TSB[ti++%TSB.length];t.style.left=Math.min(Math.max(x,90),innerWidth-90)+'px';t.style.top=y+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),2700)});
 function ripple(ev,e){if(reduce)return;const r=document.createElement('div');r.className='rip';const s=e.offsetWidth;Object.assign(r.style,{width:s+'px',height:s+'px',left:0,top:0,transform:e.style.transform});r.style.transform=e.style.transform;stage.appendChild(r);setTimeout(()=>r.remove(),700)}
 function fill(e,o,p){e.className='b '+p.r+(o.d?' dead':'')+(o.b?' new':'');
- const n=p.r==='ctr'?o.n:short(o.n);const fs=p.r==='ctr'?Math.min(28,p.s/(Math.max(n.length,4)*0.62)):Math.min(18,Math.max(13,p.s/(Math.max(n.length,3)*0.62)));
+ const n=short(o.n),nk=(o.n.match(/«(.*)»/)||[])[1];const fs=p.r==='ctr'?Math.min(28,p.s/(Math.max(n.length,4)*0.62)):Math.min(18,Math.max(13,p.s/(Math.max(n.length,3)*0.62)));
  e.style.setProperty('--fs',fs+'px');
  const sub=p.r==='ctr'?(o.d?rip(o):(!HIDE&&o.c.length?count(o)+' من الذرية':'')):((o.d?rip(o):'')+(!HIDE&&o.c.length?' ذرية '+count(o):''));
- e.innerHTML=`<div><span>${esc(n)}</span>${sub!==''?`<em>${esc(sub)}</em>`:''}</div>${p.r==='kid'?`<i class="ord">${o.p.c.indexOf(o)+1}</i>`:''}`;
+ e.innerHTML=`<div><span>${esc(n)}</span>${nk?`<em class="nk">(${esc(nk)})</em>`:''}${sub!==''?`<em>${esc(sub)}</em>`:''}</div>${p.r==='kid'?`<i class="ord">${o.p.c.indexOf(o)+1}</i>`:''}`;
  e.setAttribute('aria-label',o.n+(o.d?' '+rip(o):''));
  if(p.r==='par'){e.innerHTML='<div><span style="font-size:24px">→</span><em style="font-size:13px;font-weight:600;opacity:.85">رجوع</em></div>';e.setAttribute('aria-label','رجوع إلى '+o.n)}}
 const T=(p)=>`translate(${(p.x-p.s/2).toFixed(1)}px,${(p.y-p.s/2).toFixed(1)}px)`;
