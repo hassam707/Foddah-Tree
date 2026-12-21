@@ -101,14 +101,48 @@ header{position:relative}
 .halo{position:fixed;pointer-events:none;z-index:29;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 60%,transparent),transparent 70%);animation:hl 1.2s ease-out forwards}
 @keyframes hl{from{transform:scale(.2);opacity:1}to{transform:scale(2.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== seasons & occasions (auto by date; preview with ?season=winter|spring|summer|autumn|ramadan|eid) ===== */
+#ssn{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+#ssn .tint{position:absolute;inset:0}
+#ssn i{position:absolute;top:-8%;display:block;will-change:transform;animation:fall var(--t,14s) linear var(--d,0s) infinite}
+@keyframes fall{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--x,30px),112vh,0) rotate(var(--r,0deg))}}
+@keyframes rise{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,20px),-120vh,0)}}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes glow{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+.s-winter .tint{background:linear-gradient(180deg,color-mix(in srgb,#8fa9cf 55%,transparent),color-mix(in srgb,#c7d4e6 30%,transparent) 55%,transparent)}
+.s-winter i{width:1.5px;height:18px;border-radius:2px;background:color-mix(in srgb,#7f9cc4 80%,transparent);opacity:.6}
+.s-winter .cl{position:absolute;top:-30px;width:260px;height:90px;border-radius:50px;background:color-mix(in srgb,#ffffff 55%,#c9d4e4);filter:blur(10px);opacity:.55;animation:none}
+.s-spring .tint{background:linear-gradient(180deg,color-mix(in srgb,#f4b8ca 50%,transparent),transparent 50%),linear-gradient(0deg,color-mix(in srgb,#b9dba8 55%,transparent),transparent 40%)}
+.s-spring i{width:15px;height:11px;border-radius:70% 0 70% 0;background:#f2a9bd;opacity:.6}
+.s-spring i:nth-child(3n){background:#fbd3dc}.s-spring i:nth-child(4n){background:#e9c46a;width:7px;height:7px;border-radius:50%}
+.s-summer .tint{background:radial-gradient(60% 40% at 90% 0%,color-mix(in srgb,#ffc44d 70%,transparent),transparent 75%),linear-gradient(180deg,color-mix(in srgb,#ffd98a 45%,transparent),color-mix(in srgb,#ffe9bf 25%,transparent) 60%,transparent)}
+.s-summer .sun{position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffe39a,color-mix(in srgb,#ffc44d 50%,transparent) 55%,transparent 72%);animation:glow 6s ease-in-out infinite}
+.s-summer i{width:5px;height:5px;border-radius:50%;background:#ffd36b;opacity:.55;top:auto;bottom:-5%;animation-name:rise}
+.s-autumn .tint{background:linear-gradient(180deg,color-mix(in srgb,#e39a5c 50%,transparent),color-mix(in srgb,#f0c79a 30%,transparent) 55%,transparent)}
+.s-autumn i{width:18px;height:12px;border-radius:0 80% 0 80%;background:#d98a4e;opacity:.75}
+.s-autumn i:nth-child(3n){background:#c9643b}.s-autumn i:nth-child(4n){background:#e2b04f}
+.s-ramadan .tint{background:linear-gradient(180deg,color-mix(in srgb,#27325f 55%,transparent),color-mix(in srgb,#27325f 15%,transparent) 50%,transparent)}.s-eid .tint{background:linear-gradient(180deg,color-mix(in srgb,#b98ad1 40%,transparent),color-mix(in srgb,#f6d27a 25%,transparent) 50%,transparent)}
+.s-ramadan i,.s-eid i.st{width:4px;height:4px;border-radius:50%;background:#f4d27a;animation:tw var(--t,3s) ease-in-out var(--d,0s) infinite}
+.s-ramadan .moon{position:absolute;left:22px;top:78px;width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #f2cf6b;transform:rotate(-20deg);filter:drop-shadow(0 0 10px #f2cf6b88)}
+.lan{position:absolute;top:0;transform-origin:50% 0;animation:swing 4s ease-in-out infinite}
+.lan b{display:block;width:1.5px;margin:0 auto;background:#b99a4e}
+.lan u{display:block;width:22px;height:32px;border-radius:6px 6px 10px 10px;background:linear-gradient(#f6d27a,#d99a3c);box-shadow:0 0 16px #f6d27aaa;text-decoration:none}
+.s-eid i.cf{width:8px;height:12px;border-radius:2px;opacity:.75;top:auto;bottom:-6%;animation-name:rise}
+.occ{margin:6px auto 0;display:inline-block;padding:4px 16px;border-radius:999px;font:700 15px "Cairo",sans-serif;color:#5a4320;background:color-mix(in srgb,#f6d27a 45%,transparent);border:1px solid color-mix(in srgb,#d9a441 60%,transparent)}
+.occ[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#ssn i,#ssn .lan,#ssn .sun{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="sky"></div>
+<div id="ssn" aria-hidden="true"></div>
 <header>
 <button id="mode" aria-label="تبديل الألوان">ليلي</button>
 <h1>شجرة عائلة فضة</h1>
 <p class="lead" id="lead">ذرية الجد محمد فضة</p>
+<p id="occ" class="occ" hidden></p>
 <p class="upd">آخر تحديث: <span id="upd">21 ديسمبر 2026</span></p>
 </header>
 <div class="tools">
@@ -452,7 +486,7 @@ const span=(o,p)=>{const N=o.c.length;if(o===root)return[0,N];const s=p*PER;retu
 const pageOf=(o,k)=>Math.min(Math.floor(o.c.indexOf(k)/PER),pages(o)-1);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // floating soft dots
-for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';const s=120+Math.random()*220;Object.assign(d.style,{width:s+'px',height:s+'px',left:Math.random()*90+'%',top:Math.random()*90+'%',animationDelay:-Math.random()*18+'s'});document.getElementById('sky').appendChild(d)}
+if(0)for(let i=0;i<7;i++){const d=document.createElement('div');d.className='dot';const s=120+Math.random()*220;Object.assign(d.style,{width:s+'px',height:s+'px',left:Math.random()*90+'%',top:Math.random()*90+'%',animationDelay:-Math.random()*18+'s'});document.getElementById('sky').appendChild(d)}
 function layout(sel){
  const W=stage.clientWidth,C=W/2,pos=new Map();
  const [s0,s1]=span(sel,pg);const kids=sel.c.slice(s0,s1),n=kids.length;
@@ -536,6 +570,28 @@ q.addEventListener('input',()=>{const t=norm(q.value.trim());if(!t){sug.innerHTM
 document.addEventListener('click',e=>{if(!e.target.closest('.tools'))sug.innerHTML=''});
 document.getElementById('home').onclick=()=>go(root);
 let rw=stage.clientWidth,rt=0;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(stage.clientWidth-rw)>4){rw=stage.clientWidth;stage.classList.add('still');const s=cur,k=pg;cur=null;go(s,false,k);requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('still')))}},180)});ro.observe(stage);
+
+// ===== seasons & occasions =====
+(function(){
+ const now=new Date();let h={m:0,d:0};
+ try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'}).formatToParts(now);h={m:+f.find(x=>x.type==='month').value,d:+f.find(x=>x.type==='day').value}}catch(e){}
+ const gm=now.getMonth()+1;
+ let k=(h.m===9)?'ramadan':(h.m===10&&h.d<=3)||(h.m===12&&h.d>=10&&h.d<=13)?'eid':gm===12||gm<=2?'winter':gm<=5?'spring':gm<=8?'summer':'autumn';
+ const q=new URLSearchParams(location.search).get('season');if(q&&/^(winter|spring|summer|autumn|ramadan|eid)$/.test(q))k=q;
+ const L=document.getElementById('ssn');L.className='s-'+k;const r=(a,b)=>a+Math.random()*(b-a);
+ let H='<div class="tint"></div>';
+ const fall=(n,t1,t2,x1,x2,rot)=>{for(let i=0;i<n;i++)H+=`<i style="left:${r(-5,100).toFixed(1)}%;--t:${r(t1,t2).toFixed(1)}s;--d:${(-r(0,t2)).toFixed(1)}s;--x:${r(x1,x2).toFixed(0)}px;--r:${rot?r(-rot,rot).toFixed(0):0}deg"></i>`};
+ if(k==='winter'){H+='<div class="cl" style="left:-60px"></div><div class="cl" style="right:-80px;top:-10px"></div>';fall(26,1.6,2.6,-60,-30,0)}
+ if(k==='spring')fall(26,11,18,-60,80,540);
+ if(k==='summer'){H+='<div class="sun"></div>';fall(18,14,22,-30,30,0)}
+ if(k==='autumn')fall(22,10,17,-90,90,720);
+ if(k==='ramadan'||k==='eid'){for(let i=0;i<16;i++)H+=`<i class="st" style="left:${r(2,98).toFixed(1)}%;top:${r(2,45).toFixed(1)}%;--t:${r(2,4.5).toFixed(1)}s;--d:${(-r(0,4)).toFixed(1)}s;animation-name:tw"></i>`}
+ if(k==='ramadan'){H+='<div class="moon"></div>';[[3,40],[13,70],[87,62],[97,36]].forEach(([x,l],i)=>H+=`<div class="lan" style="left:${x}%;animation-delay:${-i*0.9}s"><b style="height:${l}px"></b><u></u></div>`)}
+ if(k==='eid'){const cs=['#f2a9bd','#f6d27a','#a8c8e8','#b9dba8','#d9c6e6'];for(let i=0;i<18;i++)H+=`<i class="cf" style="left:${r(0,100).toFixed(1)}%;background:${cs[i%5]};--t:${r(9,15).toFixed(1)}s;--d:${(-r(0,15)).toFixed(1)}s;--x:${r(-40,40).toFixed(0)}px"></i>`}
+ L.innerHTML=H;
+ const msg={winter:'❄️ فصل الشتاء · اللهم صيّباً نافعاً',spring:'🌸 فصل الربيع',summer:'☀️ فصل الصيف',autumn:'🍂 فصل الخريف',ramadan:'🌙 رمضان كريم، تقبّل الله منا ومنكم',eid:'🎉 عيدكم مبارك، وكل عام وأنتم بخير'}[k];
+ if(msg){const o=document.getElementById('occ');o.textContent=msg;o.hidden=false}
+})();
 // visit counter (GoatCounter, no cookies) — only on the GitHub site
 if(location.hostname==='hassam707.github.io'){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://fadda.goatcounter.com/count';document.head.appendChild(g)}
 const gcHit=o=>{try{if(o!==root&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'/Foddah-Tree/#'+pathOf(o),title:'ذرية '+short(o.n),event:false})}catch(e){}};
