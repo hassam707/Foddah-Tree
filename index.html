@@ -60,7 +60,7 @@ header{position:relative}
 .b:active{transform-origin:center}
 .rip{position:absolute;border-radius:50%;pointer-events:none;border:2px solid var(--c);animation:rp .7s ease-out forwards}
 @keyframes rp{from{transform:scale(.4);opacity:.9}to{transform:scale(2.2);opacity:0}}
-#pager{display:flex;justify-content:center;align-items:center;gap:14px;margin:-4px 0 8px}#pager[hidden]{display:none}#pager button{font:600 15px "IBM Plex Sans Arabic";border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}#pager button:disabled{opacity:.35;cursor:default}#pgi{color:var(--ink);font-size:14px;font-weight:600}
+#pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;padding:0 8px;margin:8px 0 8px}#pager[hidden],#pager [hidden]{display:none}#pager button{font:600 15px "IBM Plex Sans Arabic";border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}#pager button:disabled{opacity:.35;cursor:default}#pgi{color:var(--ink);font-size:14px;font-weight:600}
 #nx:not(:disabled){background:color-mix(in srgb,var(--c) 75%,#fff);border-color:color-mix(in srgb,var(--c) 85%,#000 10%);color:#241d2e;font-weight:800;font-size:16px;padding:0 22px;box-shadow:0 4px 16px color-mix(in srgb,var(--c) 60%,transparent)}
 #nx.nudge{animation:ng 1.1s ease-in-out 3}
 @keyframes ng{0%,100%{transform:translateX(0) scale(1);box-shadow:0 4px 16px color-mix(in srgb,var(--c) 60%,transparent)}40%{transform:translateX(-8px) scale(1.08);box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}}
@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:0 16px 30px;
 </div>
 <nav id="crumbs" aria-label="النسب"></nav>
 <div id="stage" aria-live="polite"><svg id="lines"></svg></div>
-<div id="pager" hidden><button id="pv">السابق</button><span id="pgi"></span><button id="nx">التالي ←</button></div>
+<div id="pager" hidden><button id="bk">→ رجوع</button><button id="pv">السابق</button><span id="pgi"></span><button id="nx">التالي ←</button></div>
 <p class="hint">الرقم في الزاوية هو الترتيب من الأكبر للأصغر، ويبدأ من الأعلى مع عقارب الساعة · المس أي مساحة فارغة للتسبيح</p>
 <section id="info"></section>
 <footer>جمع وإعداد: حسن أبو مراد، شعيب يوسف، يونس الإبراهيم · الأسماء من الأكبر للأصغر · المتوفون ذُكروا للترحم عليهم · الدائرة المنقّطة لمولود جديد، بارك الله فيهم · تحديث الأصل 2025</footer>
@@ -433,9 +433,8 @@ function layout(sel){
  const per=sel===root?sel.c.length:PER;const kids=sel.c.slice(pg*per,pg*per+per),n=kids.length;
  const cs=Math.min(W*0.3,170);pos.set(sel.id,{x:C,y:C,s:cs,r:'ctr'});
  const cy=pos.get(sel.id).y;
- const ps=Math.min(W*0.15,84);if(sel.p)pos.set(sel.p.id,{x:C,y:ps/2+6,s:ps,r:'par'});
- if(n){
-  const gap=sel.p?0.55:0; // leave top gap for parent
+  if(n){
+  const gap=0;
   const two=false;const m1=two?Math.ceil(n/2):n,m2=n-m1;
   const span=Math.PI*2-gap*2;
   const slot=(R,m)=>(gap?span:Math.PI*2)*R/Math.max(m,1);
@@ -493,7 +492,7 @@ function go(sel,first,page){
  crumbs(sel);info(sel);pager(sel);
  const lead=document.getElementById('lead');lead.textContent='ذرية الجد محمد فضة';
 }
-function pager(sel){const N=sel.c.length,PER=sel===root?N:8,P=Math.ceil(N/PER),el=document.getElementById('pager');el.hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${pg*PER+1}–${Math.min(N,pg*PER+PER)} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
+function pager(sel){const N=sel.c.length,PER=sel===root?N:8,P=Math.ceil(N/PER),el=document.getElementById('pager'),bk=document.getElementById('bk');el.hidden=P<2&&!sel.p;bk.hidden=!sel.p;bk.onclick=()=>{if(sel.p)go(sel.p,false,Math.floor(sel.p.c.indexOf(sel)/(sel.p===root?1e9:8)))};for(const x of ['pv','nx','pgi'])document.getElementById(x).hidden=P<2;if(P<2)return;document.getElementById('pgi').textContent=`${pg*PER+1}–${Math.min(N,pg*PER+PER)} من ${N}`;const pv=document.getElementById('pv'),nx=document.getElementById('nx');pv.disabled=pg===0;nx.disabled=pg>=P-1;nx.classList.remove('nudge');if(!nx.disabled&&pg===0){void nx.offsetWidth;setTimeout(()=>nx.classList.add('nudge'),700)}pv.onclick=()=>{if(pg>0)go(sel,false,pg-1)};nx.onclick=()=>{if(pg<P-1)go(sel,false,pg+1)}}
 function crumbs(sel){const nav=document.getElementById('crumbs');const L=lineage(sel);
  nav.innerHTML=L.map((o,i)=>`<button data-i="${o.id}">${esc(short(o.n))}</button>`).join('<span>‹</span>');
  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(all[+b.dataset.i]))}
